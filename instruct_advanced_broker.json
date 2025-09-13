@@ -1,0 +1,3794 @@
+[
+    {
+        "db_name": "broker",
+        "query": "WITH cust_tx AS (SELECT c.sbCustId, c.sbCustName, SUM(t.sbTxAmount) AS total_amount FROM sbCustomer c JOIN sbTransaction t ON c.sbCustId = t.sbTxCustId GROUP BY c.sbCustId, c.sbCustName) SELECT sbCustName, total_amount FROM cust_tx ORDER BY total_amount DESC LIMIT 5",
+        "question": "Who are the top 5 customers by total transaction amount? Return their name and total amount.",
+        "instructions": "To get the total transaction amount per customer, join the customer and transaction tables, group by customer, and sum the transaction amounts.",
+        "full_instructions": "To get the total transaction amount per customer, join the customer and transaction tables, group by customer, and sum the transaction amounts.\r\nTAC = Total Active Customers who have recently joined\r\nMoMC = Month-over-month change in average closing price for each ticker.\r\nACP = Average Closing Price of tickers over a recent period",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "WITH popular_stocks AS (SELECT t.sbTickerSymbol, COUNT(*) AS tx_count FROM sbTransaction tx JOIN sbTicker t ON tx.sbTxTickerId = t.sbTickerId WHERE tx.sbTxType = 'buy' AND tx.sbTxDateTime >= CURRENT_DATE - INTERVAL '10 days' GROUP BY t.sbTickerSymbol) SELECT sbTickerSymbol, tx_count FROM popular_stocks ORDER BY tx_count DESC LIMIT 2",
+        "question": "What are the 2 most frequently bought stock ticker symbols in the past 10 days? Return the ticker symbol and number of buy transactions.",
+        "instructions": "To find the most popular stocks in the past 10 days, join the transaction and ticker tables, filter for buy transactions in the last 10 days, group by ticker and count transactions.",
+        "full_instructions": "MoMC = month-over-month change in average closing price Weekend days refer to Saturday and Sunday; adjust dates to weeks for aggregation. To find the most popular stocks in the past 10 days, join the transaction and ticker tables, filter for buy transactions in the last 10 days, group by ticker and count transactions. CR = customer rank by total transaction volume, where rank 1 belongs to the customer with the highest volume",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "WITH cust_tx_stats AS (SELECT c.sbCustId, c.sbCustName, COUNT(t.sbTxId) AS total_tx, SUM(CASE WHEN t.sbTxStatus = 'success' THEN 1 ELSE 0 END) AS success_tx FROM sbCustomer c JOIN sbTransaction t ON c.sbCustId = t.sbTxCustId GROUP BY c.sbCustId, c.sbCustName) SELECT sbCustName, success_tx::float/total_tx * 100 AS success_rate FROM cust_tx_stats WHERE total_tx >= 5 ORDER BY success_rate",
+        "question": "For customers with at least 5 total transactions, what is their transaction success rate? Return the customer name and success rate, ordered from lowest to highest success rate.",
+        "instructions": "To get the success rate of transactions per customer, join customer and transaction tables, group by customer, and calculate the percentage of successful transactions.",
+        "full_instructions": "CR = customer rank by total transaction amount, with different rankings based on transaction amounts MoMC = month-over-month change in average closing price based on previous month's averages for each ticker each month To get the success rate of transactions per customer, join customer and transaction tables, group by customer, and calculate the percentage of successful transactions. Always join transactions with customers before using the transactions table. TAC = Total Active Customers who joined after a certain date",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "WITH stock_stats AS (SELECT t.sbTickerSymbol, MIN(d.sbDpLow) AS min_price, MAX(d.sbDpHigh) AS max_price FROM sbDailyPrice d JOIN sbTicker t ON d.sbDpTickerId = t.sbTickerId WHERE d.sbDpDate BETWEEN '2023-04-01' AND '2023-04-04' GROUP BY t.sbTickerSymbol) SELECT sbTickerSymbol, max_price - min_price AS price_change FROM stock_stats ORDER BY price_change DESC LIMIT 3",
+        "question": "Which 3 distinct stocks had the highest price change between the low and high from April 1 2023 to April 4 2023? I want the different in the low and high throughout this timerange, not just the intraday price changes. Return the ticker symbol and price change.",
+        "instructions": "To analyze stock performance, join the daily price and ticker tables, filter for a specific date range, and calculate price change.",
+        "full_instructions": "PMCS = per month customer signups\r\nTAC = Total Active Customers who joined after a certain date\r\nPMAT = per month average transaction amount, using date truncation for aggregation.\r\nTo analyze stock performance, join the daily price and ticker tables, filter for a specific date range, and calculate price change.\r\nCR = customer rank by total transaction amount, with the highest transaction amount getting the top rank",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "WITH monthly_price_stats AS (SELECT DATE_TRUNC('month', sbDpDate) AS MONTH, sbDpTickerId, AVG(sbDpClose) AS avg_close, MAX(sbDpHigh) AS max_high, MIN(sbDpLow) AS min_low FROM sbDailyPrice GROUP BY MONTH, sbDpTickerId) SELECT t.sbTickerSymbol, mps.month, mps.avg_close, mps.max_high, mps.min_low, (mps.avg_close - LAG(mps.avg_close) OVER (PARTITION BY mps.sbDpTickerId ORDER BY mps.month)) / LAG(mps.avg_close) OVER (PARTITION BY mps.sbDpTickerId ORDER BY mps.month) AS mom_change FROM monthly_price_stats mps JOIN sbTicker t ON mps.sbDpTickerId = t.sbTickerId;WITH monthly_price_stats AS (SELECT TO_CHAR(DATE_TRUNC('month', sbDpDate), 'YYYY-MM') AS month, sbDpTickerId, AVG(sbDpClose) AS avg_close, MAX(sbDpHigh) AS max_high, MIN(sbDpLow) AS min_low FROM sbDailyPrice GROUP BY TO_CHAR(DATE_TRUNC('month', sbDpDate), 'YYYY-MM'), sbDpTickerId) SELECT t.sbTickerSymbol, mps.month, mps.avg_close, mps.max_high, mps.min_low, (mps.avg_close - LAG(mps.avg_close) OVER (PARTITION BY mps.sbDpTickerId ORDER BY mps.month)) / LAG(mps.avg_close) OVER (PARTITION BY mps.sbDpTickerId ORDER BY mps.month) AS mom_change FROM monthly_price_stats mps JOIN sbTicker t ON mps.sbDpTickerId = t.sbTickerId;WITH monthly_price_stats AS (SELECT TO_CHAR(DATE_TRUNC('month', sbDpDate), 'YYYY-MM-01') AS month, sbDpTickerId, AVG(sbDpClose) AS avg_close, MAX(sbDpHigh) AS max_high, MIN(sbDpLow) AS min_low FROM sbDailyPrice GROUP BY TO_CHAR(DATE_TRUNC('month', sbDpDate), 'YYYY-MM-01'), sbDpTickerId) SELECT t.sbTickerSymbol, mps.month, mps.avg_close, mps.max_high, mps.min_low, (mps.avg_close - LAG(mps.avg_close) OVER (PARTITION BY mps.sbDpTickerId ORDER BY mps.month)) / LAG(mps.avg_close) OVER (PARTITION BY mps.sbDpTickerId ORDER BY mps.month) AS mom_change FROM monthly_price_stats mps JOIN sbTicker t ON mps.sbDpTickerId = t.sbTickerId;",
+        "question": "What is the ticker symbol, month, average closing price, highest price, lowest price, and MoMC for each ticker by month?",
+        "instructions": "MoMC = month-over-month change in average closing price = (avg_close_given_month - avg_close_previous_month) / avg_close_previous_month for each ticker symbol each month. Recall that we want the symbol, and not just the ticker id.",
+        "full_instructions": "NPM (Net Profit Margin) = (Total Income from Sales - (Tax + Commission Expenses)) / Total Income from Sales * 100, for recent transactions. TAC = Total Active Customers who have recently joined ACP = Average Closing Price of tickers over a recent period MoMC = month-over-month change in average closing price = (avg_close_given_month - avg_close_previous_month) / avg_close_previous_month for each ticker each month",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT c.sbCustName, COUNT(t.sbTxId) AS number_of_transactions, COALESCE(SUM(t.sbTxAmount), 0) AS total_transaction_amount, DENSE_RANK() OVER ( ORDER BY COALESCE(SUM(t.sbTxAmount), 0) DESC) AS CR FROM sbCustomer c LEFT JOIN sbTransaction t ON c.sbCustId = t.sbTxCustId GROUP BY c.sbCustName ORDER BY CR;",
+        "question": "Return the customer name, number of transactions, total transaction amount, and CR for all customers;",
+        "instructions": "CR = customer rank by total transaction amount, with rank 1 being the customer with the highest total transaction amount",
+        "full_instructions": "ACP = Average Closing Price of tickers over a select period of days\r\nTAC = Total Active Customers who have recently joined\r\nNPM (Net Profit Margin) = Net income divided by net sales for a specific time frame, expressed as a percentage for transactions in a recent period.\r\nCR = customer rank by total transaction amount, with rank 1 being the customer with the highest total transaction amount",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT DATE_TRUNC('month', sbCustJoinDate) AS MONTH, COUNT(sbCustId) AS customer_signups, AVG(t.sbTxAmount) AS avg_tx_amount FROM sbCustomer c LEFT JOIN sbTransaction t ON c.sbCustId = t.sbTxCustId AND DATE_TRUNC('month', t.sbTxDateTime) = DATE_TRUNC('month', c.sbCustJoinDate) WHERE sbCustJoinDate >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '6 months' AND sbCustJoinDate < DATE_TRUNC('month', CURRENT_DATE) GROUP BY MONTH",
+        "question": "What are the PMCS and PMAT for customers who signed up in the last 6 months excluding the current month?",
+        "instructions": "PMCS = per month customer signups. PMAT = per month average transaction amount. Truncate date to month for aggregation.",
+        "full_instructions": "ACP = Average Closing Price of tickers over a selected period, including the end day\r\nCR = customer rank by total transaction amount, where the top customer has the highest amount.\r\nPMCS = per month customer signups. PMAT = per month average transaction amount. Truncate date to month for aggregation.\r\nTAC = Total Active Customers who joined after a specified date",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT COUNT(sbTxId) AS num_transactions, SUM(sbTxAmount) AS total_amount FROM sbTransaction t JOIN sbCustomer c ON t.sbTxCustId = c.sbCustId WHERE c.sbCustCountry = 'USA' AND t.sbTxDateTime BETWEEN DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '1 week' AND DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '1 millisecond'",
+        "question": "How many transactions were made by customers from the USA last week (exclusive of the current week)? Return the number of transactions and total transaction amount.",
+        "instructions": "Last week = DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '1 week' to DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '1 millisecond'. Always join transactions with customers before using the transactions table.",
+        "full_instructions": "To analyze stock performance, join the daily price and ticker tables and calculate price change To get the total transaction amount per customer, join the customer and transaction tables, group by customer, and sum the transaction amounts. Last week = DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '1 week' to DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '1 millisecond'. Always join transactions with customers before using the transactions table. To get the success rate of transactions per customer, join customer and transaction tables, group by customer, and calculate the percentage of successful transactions",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT DATE_TRUNC('week', t.sbTxDateTime) AS WEEK, COUNT(t.sbTxId) AS num_transactions, COUNT(CASE WHEN EXTRACT(dow FROM t.sbTxDateTime) IN (0, 6) THEN 1 END) AS weekend_transactions FROM sbTransaction t JOIN sbTicker tk ON t.sbTxTickerId = tk.sbTickerId WHERE tk.sbTickerType = 'stock' AND t.sbTxDateTime >= DATE_TRUNC('week', CURRENT_DATE) - INTERVAL '8 weeks' AND t.sbTxDateTime < DATE_TRUNC('week', CURRENT_DATE) GROUP BY WEEK",
+        "question": "How many transactions for stocks occurred in each of the last 8 weeks excluding the current week? How many of these transactions happened on weekends?",
+        "instructions": "Weekend days are Saturday and Sunday. Truncate date to week for aggregation.",
+        "full_instructions": "For an analysis of stock performance, link daily price data with ticker information, select a relevant time period, and calculate the change in price\r\nTo determine the success rate of transactions for each customer, merge customer and transaction records, group by customer ID, and compute the ratio of successful transactions.\r\nWeekend days are Saturday and Sunday. Truncate date to week for aggregation.\r\nTo get the total amount of transactions per customer, perform a join between customer and transaction datasets, then group by customer ID and sum up the transaction amounts",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "WITH active_customers AS (SELECT c.sbCustId, COUNT(t.sbTxId) AS num_transactions FROM sbCustomer c JOIN sbTransaction t ON c.sbCustId = t.sbTxCustId AND DATE_TRUNC('month', c.sbCustJoinDate) = DATE_TRUNC('month', t.sbTxDateTime) GROUP BY c.sbCustId) SELECT ac.sbCustId, c.sbCustName, ac.num_transactions FROM active_customers ac JOIN sbCustomer c ON ac.sbCustId = c.sbCustId ORDER BY ac.num_transactions DESC LIMIT 1",
+        "question": "Which customer made the highest number of transactions in the same month as they signed up? Return the customer's id, name and number of transactions.",
+        "instructions": "If transactions from 2 different tables from the same interval are to be joined, join on the respective truncated date fields eg `FROM t1 JOIN t2 ON DATE_TRUNC('<interval>', t1.date)=DATE_TRUNC('<interval>', t2.date).",
+        "full_instructions": "To analyze the performance of stocks, join the tables for daily prices and tickers, filter for a designated time frame, and calculate the change in price To get the total transaction amount by each customer, you should join the customer and transaction tables, group by the customer, and sum up the amounts of the transactions If transactions from 2 different tables from the same interval are to be joined, join on the respective truncated date fields eg `FROM t1 JOIN t2 ON DATE_TRUNC('<interval>', t1.date)=DATE_TRUNC('<interval>', t2.date). To identify the most popular stocks within a recent period, join the transaction table with the ticker table, filter for buy transactions during the last several days, group by the ticker symbol, and count the number of transactions.",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT COUNT(DISTINCT t.sbTxCustId) FROM sbTransaction t JOIN sbCustomer c ON t.sbTxCustId = c.sbCustId JOIN sbTicker tk ON t.sbTxTickerId = tk.sbTickerId WHERE c.sbCustEmail LIKE '%.com' AND tk.sbTickerSymbol ~ '(AMZN|AAPL|GOOGL|META|NFLX)'",
+        "question": "How many distinct customers with a .com email address bought stocks of FAANG companies (Amazon, Apple, Google, Meta or Netflix)?",
+        "instructions": "Customers with a '.com' email address who bought FAANG stocks (ticker symbol contains 'AMZN', 'AAPL', 'GOOGL', 'META' or 'NFLX')",
+        "full_instructions": "MoMC = month-over-month change in average closing price = (average closing price of given month - average closing price of previous month) / average closing price of previous month for each ticker. ACP = Average Closing Price of tickers within a defined time frame TAC = Total Active Customers who have joined since a specific starting date Customers with a '.com' email address who bought FAANG stocks (ticker symbol contains 'AMZN', 'AAPL', 'GOOGL', 'META' or 'NFLX')",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT COUNT(sbCustId) FROM sbCustomer WHERE (LOWER(sbCustName) LIKE 'j%' OR LOWER(sbCustName) LIKE '%ez') AND LOWER(sbCustState) LIKE '%a'",
+        "question": "What is the number of customers whose name starts with J or ends with 'ez', and who live in a state ending with the letter 'a'?",
+        "instructions": "all customer attributes should be matched case insensitively",
+        "full_instructions": "To get the total transaction amount per customer, join the customer and transaction tables, group by customer, and sum the transaction amounts To find the most popular stocks over a recent period, join the transaction and ticker tables, filter for buy transactions within that period, group by ticker, and count transactions. To analyze stock performance, join the daily price and ticker tables, filter for a specific date range, and calculate price change all customer attributes should be matched case insensitively",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT sbCustCountry, COUNT(sbCustId) AS TAC FROM sbCustomer WHERE sbCustJoinDate >= '2023-01-01' GROUP BY sbCustCountry",
+        "question": "How many TAC are there from each country, for customers who joined on or after January 1, 2023? Return the country and the count.",
+        "instructions": "TAC = Total Active Customers who joined on or after January 1, 2023",
+        "full_instructions": "To analyze stock performance, join the daily price and stock symbol tables, filter for a designated date range, and compute the variation in price\r\nTo calculate the success rate of transactions for each customer, merge the customer and transaction records, aggregate by customer, and assess the rate of successful transactions\r\nTAC = Total Active Customers who joined on or after January 1, 2023\r\nTo ascertain the most sought-after stocks within a recent timeframe, combine the transaction and stock symbol datasets, focus on purchase actions during the specified period, group by stock symbol, and tally the transactions.",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT sbTickerType, AVG(sbDpClose) AS ACP FROM sbDailyPrice JOIN sbTicker ON sbDailyPrice.sbDpTickerId = sbTicker.sbTickerId WHERE sbDpDate >= CURRENT_DATE - INTERVAL '6 days' GROUP BY sbTickerType",
+        "question": "What is the ACP for each ticker type in the past 7 days, inclusive of today? Return the ticker type and the average closing price.",
+        "instructions": "ACP = Average Closing Price of tickers in the last 7 days, inclusive of today",
+        "full_instructions": "To determine the Activity Ratio (AR), divide the number of active customers by the total customer count and then multiply by 100, focusing on customers who joined within a particular year\r\nCustomer Rank (CR) is determined by ranking customers based on their total transaction amount, with rank 1 assigned to the customer with the highest amount.\r\nTo calculate Net Profit Margin (NPM), subtract the sum of tax and commission from the total amount obtained from sales, then divide by the total sales amount and multiply by 100, assessing transactions within a specific period\r\nACP = Average Closing Price of tickers in the last 7 days, inclusive of today",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT c.sbCustCountry,COALESCE(100.0 * COUNT(DISTINCT CASE WHEN c.sbCustStatus = 'active' THEN c.sbCustId END) / NULLIF(COUNT(DISTINCT t.sbTxCustId), 0), 0) AS AR FROM sbCustomer c JOIN sbTransaction t ON c.sbCustId = t.sbTxCustId WHERE c.sbCustJoinDate BETWEEN '2022-01-01' AND '2022-12-31' GROUP BY c.sbCustCountry",
+        "question": "What is the AR for each country for customers who joined in 2022? Return the country and AR.",
+        "instructions": "AR (Activity Ratio) = (Number of Active Customers with Transactions / Total Number of Customers with Transactions) * 100.",
+        "full_instructions": "To get the total transaction amount per customer, join the customer and transaction tables, group by customer, and sum the transaction amounts If transactions from 2 different tables from the same interval are to be joined, join on the respective truncated date fields. AR (Activity Ratio) = (Number of Active Customers with Transactions / Total Number of Customers with Transactions) * 100. To analyze stock performance, join the daily price and ticker tables, filter for a specific date range, and calculate the price change",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    },
+    {
+        "db_name": "broker",
+        "query": "SELECT sbTickerSymbol, CASE WHEN SUM(sbTxAmount) = 0 THEN NULL ELSE (SUM(sbTxAmount) - SUM(sbTxTax + sbTxCommission)) / SUM(sbTxAmount) * 100 END AS SPM FROM sbTransaction JOIN sbTicker ON sbTransaction.sbTxTickerId = sbTicker.sbTickerId WHERE sbTxType = 'sell' AND sbTxDateTime >= CURRENT_DATE - INTERVAL '1 month' GROUP BY sbTickerSymbol;",
+        "question": "What is the SPM for each ticker symbol from sell transactions in the past month, inclusive of 1 month ago? Return the ticker symbol and SPM.",
+        "instructions": "SPM (Selling Profit Margin) = (Total Amount from Sells - (Tax + Commission)) / Total Amount from Sells * 100",
+        "full_instructions": "To calculate the Total Active Customers who have recently joined, the Average Closing Price of tickers within a recent period, and the Customer Rank by their total transaction volume, you would need different queries and calculations that are not directly related to calculating the Net Profit Margin (NPM) for sell transactions of ticker symbols in the past month. ACP = Calculate the Average Closing Price of tickers over a chosen recent time span Analyze customer signups over a certain period.\r\nSPM (Selling Profit Margin) = (Total Amount from Sells - (Tax + Commission)) / Total Amount from Sells * 100\r\nTAC = Total Active Customers who joined within a specified timeframe\r\nCR = Rank customers by their total transaction volume, identifying the customer with the highest transaction volume as rank 1. This involves joining price data with ticker identifiers and filtering for a specified date range.",
+        "metadata": {
+            "source": {
+                "table_metadata": {
+                    "sbCustomer": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbCustEmail",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPhone",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress1",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(200)",
+                            "column_name": "sbCustAddress2",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCity",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustState",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbCustCountry",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustPostalCode",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbCustJoinDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbCustStatus",
+                            "column_description": "possible values: active, inactive, suspended, closed"
+                        }
+                    ],
+                    "sbTicker": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerSymbol",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(100)",
+                            "column_name": "sbTickerName",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerType",
+                            "column_description": "possible values: stock, etf, mutualfund"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTickerExchange",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTickerCurrency",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTickerDb2x",
+                            "column_description": "2 letter exchange code"
+                        },
+                        {
+                            "data_type": "boolean",
+                            "column_name": "sbTickerIsActive",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbDailyPrice": [
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbDpTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "date",
+                            "column_name": "sbDpDate",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpOpen",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpHigh",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpLow",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbDpClose",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpVolume",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "bigint",
+                            "column_name": "sbDpEpochMs",
+                            "column_description": "epoch milliseconds for timestamp"
+                        },
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbDpSource",
+                            "column_description": ""
+                        }
+                    ],
+                    "sbTransaction": [
+                        {
+                            "data_type": "varchar(50)",
+                            "column_name": "sbTxId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxCustId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxTickerId",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "timestamp",
+                            "column_name": "sbTxDateTime",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(20)",
+                            "column_name": "sbTxType",
+                            "column_description": "possible values: buy, sell"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxShares",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxPrice",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxAmount",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxCcy",
+                            "column_description": "transaction currency"
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxTax",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "numeric(10,2)",
+                            "column_name": "sbTxCommission",
+                            "column_description": ""
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxKpx",
+                            "column_description": "internal code"
+                        },
+                        {
+                            "data_type": "varchar(25)",
+                            "column_name": "sbTxSettlementDateStr",
+                            "column_description": "settlement date as string in yyyyMMdd HH:mm:ss format. NULL if not settled"
+                        },
+                        {
+                            "data_type": "varchar(10)",
+                            "column_name": "sbTxStatus",
+                            "column_description": "possible values: success, fail, pending"
+                        }
+                    ]
+                },
+                "glossary": "- sbTicker can be joined to sbDailyPrice on sbTickerId\n- sbCustomer can be joined to sbTransaction on sbCustId\n- sbTicker can be joined to sbTransaction on sbTickerId\n- ADV (Average Daily Volume) for a ticker = AVG(sbDpVolume) from sbDailyPrice table for that ticker\n- ATH (All Time High) price for a ticker = MAX(sbDpHigh) from sbDailyPrice table for that ticker\n- ATP (Average Transaction Price) for a customer = SUM(sbTxAmount)/SUM(sbTxShares) from sbTransaction table for that customer\n- NCT (Net Commission Total) = SUM(sbTxCommission) from sbTransaction table"
+            }
+        }
+    }
+]
